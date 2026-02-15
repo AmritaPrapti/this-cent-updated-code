@@ -1,0 +1,337 @@
+
+
+{% assign collection = collections['bundle-collection'] %}
+{% assign first_product = product %}
+
+{%- liquid
+  assign first_variant_100_id = nil
+  assign first_variant_50_id = nil
+  assign first_variant_100_available = false
+  assign first_variant_50_available = false
+  for variant in first_product.variants
+    if first_variant_100_id == nil and variant.title contains '100'
+      assign first_variant_100_id = variant.id
+      assign first_variant_100_available = variant.available
+    endif
+    if first_variant_50_id == nil and variant.title contains '50'
+      assign first_variant_50_id = variant.id
+      assign first_variant_50_available = variant.available
+    endif
+  endfor
+-%}
+
+<script>
+  let product = {{ product | json }};
+  console.log('Current product:', product);
+  // Expose Shopify money format to JavaScript
+  window.shopMoneyFormat = {{ shop.money_format | json }};
+  console.log('Shop money format:', window.shopMoneyFormat);
+</script>
+
+<div class="bundle-buttons">
+  <button type="button" class="bundle-button bundle-button--one-item active">
+    {{ 'radio.svg' | inline_asset_content }}
+    One item with Price
+  </button>
+  <button type="button" class="bundle-button bundle-button--more-items">
+    {{ 'radio.svg' | inline_asset_content }}
+    Buy more save more
+  </button>
+</div>
+
+<div class="build-own-bundle">
+  <h2>Build your own bundle</h2>
+
+  {%- liquid
+    assign discount_2_raw_100ml = settings.bundle_2_product | default: 29
+    assign discount_3_raw_100ml = settings.bundle_3_product | default: 68
+    assign discount_4_raw_100ml = settings.bundle_4_product | default: 157
+
+    assign discount_2_raw_50ml = settings.bundle_2_product_second_variant | default: 19
+    assign discount_3_raw_50ml = settings.bundle_3_product_second_variant | default: 48
+    assign discount_4_raw_50ml = settings.bundle_4_product_second_variant | default: 87
+
+    assign product_price_100ml = first_product.selected_or_first_available_variant.price
+    assign product_price_50ml = first_product.selected_or_first_available_variant.price
+    for variant in first_product.variants
+      if variant.title contains '100'
+        assign product_price_100ml = variant.price
+      endif
+      if variant.title contains '50'
+        assign product_price_50ml = variant.price
+      endif
+    endfor
+
+    assign discount_2_100ml = discount_2_raw_100ml | times: 100
+    assign discount_3_100ml = discount_3_raw_100ml | times: 100
+    assign discount_4_100ml = discount_4_raw_100ml | times: 100
+    assign discount_2_50ml = discount_2_raw_50ml | times: 100
+    assign discount_3_50ml = discount_3_raw_50ml | times: 100
+    assign discount_4_50ml = discount_4_raw_50ml | times: 100
+
+    assign total_step2 = product_price_100ml | times: 2 | minus: discount_2_100ml
+    assign total_step3 = product_price_100ml | times: 3 | minus: discount_3_100ml
+    assign total_step4 = product_price_100ml | times: 4 | minus: discount_4_100ml
+    assign total_step2_second_variant = product_price_50ml | times: 2 | minus: discount_2_50ml
+    assign total_step3_second_variant = product_price_50ml | times: 3 | minus: discount_3_50ml
+    assign total_step4_second_variant = product_price_50ml | times: 4 | minus: discount_4_50ml
+
+    assign per_item_100ml_step2 = total_step2 | divided_by: 2
+    assign per_item_100ml_step3 = total_step3 | divided_by: 3
+    assign per_item_100ml_step4 = total_step4 | divided_by: 4
+    assign per_item_50ml_step2 = total_step2_second_variant | divided_by: 2
+    assign per_item_50ml_step3 = total_step3_second_variant | divided_by: 3
+    assign per_item_50ml_step4 = total_step4_second_variant | divided_by: 4
+
+  -%}
+
+  <div
+    class="bundle-stepper"
+    data-base-price="{{ product_price_100ml }}"
+    data-discount-2="{{ discount_2_100ml }}"
+    data-discount-3="{{ discount_3_100ml }}"
+    data-discount-4="{{ discount_4_100ml }}"
+  >
+    <div class="stepper-container">
+      <div class="stepper-step active" data-step="1">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">1 parfume</div>
+        <div class="step-price" data-price="{{ product_price_100ml }}" data-variant2-price="{{ product_price_50ml }}">
+          {{ product_price_100ml | money }}
+        </div>
+      </div>
+
+      <div class="stepper-line">
+        <div class="stepper-line-progress"></div>
+      </div>
+
+      <div class="stepper-step" data-step="2">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">2 parfumer</div>
+        <div class="step-price" data-price="{{ total_step2 }}" data-variant2-price="{{ total_step2_second_variant }}">
+          {{ total_step2 | money }}
+        </div>
+        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step2 | money }} <br> each</div>
+        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step2 | money }} <br> each</div>
+      </div>
+
+      <div class="stepper-line">
+        <div class="stepper-line-progress"></div>
+      </div>
+
+      <div class="stepper-step" data-step="3">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">3 parfumer</div>
+        <div class="step-price" data-price="{{ total_step3 }}" data-variant2-price="{{ total_step3_second_variant }}">
+          {{ total_step3 | money }}
+        </div>
+        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step3 | money }} <br> each</div>
+        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step3 | money }} <br> each</div>
+      </div>
+
+      <div class="stepper-line">
+        <div class="stepper-line-progress"></div>
+      </div>
+
+      <div class="stepper-step" data-step="4">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">4 parfumer</div>
+        <div class="step-price" data-price="{{ total_step4 }}" data-variant2-price="{{ total_step4_second_variant }}">
+          {{ total_step4 | money }}
+        </div>
+        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step4 | money }} <br> each</div>
+        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step4 | money }} <br> each</div>
+      </div>
+    </div>
+  </div>  
+
+
+   <div class="bundle-search">
+    <input
+      type="search"
+      class="bundle-search-input"
+      placeholder="Search products..."
+      aria-label="Search products"
+    />
+  </div>
+
+ <div class="bundle-wrapper-container">
+    <div class="bundle-wrapper">
+        {% assign brand_list = first_product.metafields.custom.brand_name.value %}
+      {%- comment -%} Current product (from page) - START WITH QUANTITY SELECTOR VISIBLE {%- endcomment -%}
+      <div class="bundle-product"
+      data-product-id="{{ first_product.id }}"
+      data-top-notes="{{ first_product.metafields.custom.top_notes }}"
+       data-middle-notes="{{ first_product.metafields.custom.middle_notes }}"
+       data-bottom-notes="{{ first_product.metafields.custom.bottom_notes }}"
+       data-brand-name="{% if brand_list %}{% for brand in brand_list %}{{ brand | downcase }} {% unless forloop.last %}  {% endunless %}{% endfor %}{% endif %}"
+       data-variant-100-available="{{ first_variant_100_available }}"
+       data-variant-50-available="{{ first_variant_50_available }}">
+          {%- if first_product.tags contains 'bestseller' -%}
+                <span class="bundle-product-badge">Best Seller</span>
+              {%- endif -%}
+        <div class="bundle-product-info">
+          <div class="bundle-product-image">
+              <a class="card-product-url" href="{{ first_product.url }}"></a>
+            {% if first_product.featured_image %}
+              <img src="{{ first_product.featured_image | img_url: 'small' }}" alt="{{ first_product.title }}" />
+            {% endif %}
+          </div>
+          <div>
+            <div class="product-header">
+              <h3 class="product-title"> <a href="{{ first_product.url }}">{{ first_product.title }}</a></h3>
+              {% if first_product.metafields.custom.gender != blank %}
+                <span class="gender-badge">{{ first_product.metafields.custom.gender }}</span>
+              {% endif %}
+            </div>
+            <p class="product-subtitle">{{ first_product.metafields.custom.parfume_subtitle }}</p>
+          </div>
+        </div>
+        <div>
+          <button
+            type="button"
+            class="add-bundle hidden"
+            data-product-id="{{ first_product.id }}"
+            data-variant-id="{{ first_product.selected_or_first_available_variant.id }}"
+            data-variant-100-available="{{ first_variant_100_available }}"
+            data-variant-50-available="{{ first_variant_50_available }}"
+          >
+            Add +
+          </button>
+          <div
+            class="custom-quantity-selector"
+            data-product-id="{{ first_product.id }}"
+            data-variant-id="{{ first_product.selected_or_first_available_variant.id }}"
+            data-variant-id-1="{{ first_variant_100_id | default: first_product.selected_or_first_available_variant.id }}"
+            data-variant-id-2="{{ first_variant_50_id | default: first_product.selected_or_first_available_variant.id }}"
+            data-variant-100-available="{{ first_variant_100_available }}"
+            data-variant-50-available="{{ first_variant_50_available }}"
+          >
+            <button type="button">
+              <span class="minus">
+                -
+              </span>
+            </button>
+            <div class="quantity-value">1</div>
+            <button type="button">
+              <span class="plus">
+                +
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      {%- comment -%} Other products from bundle collection (max 250 per Shopify/Liquid) {%- endcomment -%}
+      {%- paginate collection.products by 250 -%}
+        {%- for card_product in collection.products -%}
+          {%- unless card_product.id == first_product.id -%}
+            {%- liquid
+              assign card_variant_100_id = nil
+              assign card_variant_50_id = nil
+              assign card_variant_100_available = false
+              assign card_variant_50_available = false
+              for variant in card_product.variants
+                if card_variant_100_id == nil and variant.title contains '100'
+                  assign card_variant_100_id = variant.id
+                  assign card_variant_100_available = variant.available
+                endif
+                if card_variant_50_id == nil and variant.title contains '50'
+                  assign card_variant_50_id = variant.id
+                  assign card_variant_50_available = variant.available
+                endif
+              endfor
+            -%}
+            {% assign brand_list = card_product.metafields.custom.brand_name.value %}
+            <div class="bundle-product"
+            data-product-id="{{ card_product.id }}"
+            data-top-notes="{{ card_product.metafields.custom.top_notes }}"
+               data-middle-notes="{{ card_product.metafields.custom.middle_notes }}"
+               data-bottom-notes="{{ card_product.metafields.custom.bottom_notes }}"
+               data-brand-name="{% if brand_list %}{% for brand in brand_list %}{{ brand | downcase }} {% unless forloop.last %}  {% endunless %}{% endfor %}{% endif %}"
+               data-variant-100-available="{{ card_variant_100_available }}"
+               data-variant-50-available="{{ card_variant_50_available }}">
+                {%- if card_product.tags contains 'bestseller' -%}
+                <span class="bundle-product-badge">Best Seller</span>
+              {%- endif -%}
+              <div class="bundle-product-info">
+                <div class="bundle-product-image">
+                    <a class="card-product-url" href="{{ card_product.url }}"></a>
+                  {% if card_product.featured_image %}
+                    <img src="{{ card_product.featured_image | img_url: 'small' }}" alt="{{ card_product.title }}" />
+                  {% endif %}
+                </div>
+                <div>
+                  <div class="product-header">
+                    <h3 class="product-title"> <a href="{{ card_product.url }}">{{ card_product.title }}</a></h3>
+                    {% if card_product.metafields.custom.gender != blank %}
+                      <span class="gender-badge">{{ card_product.metafields.custom.gender }}</span>
+                    {% endif %}
+                  </div>
+                  <p class="product-subtitle">{{ card_product.metafields.custom.parfume_subtitle }}</p>
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="add-bundle"
+                  data-product-id="{{ card_product.id }}"
+                  data-variant-id="{{ card_product.selected_or_first_available_variant.id }}"
+                  data-variant-id-1="{{ card_variant_100_id | default: card_product.selected_or_first_available_variant.id }}"
+                  data-variant-id-2="{{ card_variant_50_id | default: card_product.selected_or_first_available_variant.id }}"
+                  data-variant-100-available="{{ card_variant_100_available }}"
+                  data-variant-50-available="{{ card_variant_50_available }}"
+                >
+                  Add +
+                </button>
+                <div
+                  class="custom-quantity-selector hidden"
+                  data-product-id="{{ card_product.id }}"
+                  data-variant-id="{{ card_product.selected_or_first_available_variant.id }}"
+                  data-variant-id-1="{{ card_variant_100_id | default: card_product.selected_or_first_available_variant.id }}"
+                  data-variant-id-2="{{ card_variant_50_id | default: card_product.selected_or_first_available_variant.id }}"
+                  data-variant-100-available="{{ card_variant_100_available }}"
+                  data-variant-50-available="{{ card_variant_50_available }}"
+                >
+                  <button type="button">
+                    <span class="minus">
+                      -
+                    </span>
+                  </button>
+                  <div class="quantity-value">1</div>
+                  <button type="button">
+                    <span class="plus">
+                     +
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </div>
+     {%- comment -%} Scroll hint text {%- endcomment -%}
+    <div class="bundle-scroll-hint">
+      <span>↓ Scroll down for more perfumes</span>
+    </div>
+  </div>
+
+  {%- comment -%} Hidden container for bundle inputs - will be injected into GemPages form {%- endcomment -%}
+  <div id="bundle-inputs-container" style="display: none;"></div>
+
+  {%- comment -%} Error message {%- endcomment -%}
+  <div class="bundle-form__error-message-wrapper" role="alert" hidden>
+    <span class="svg-wrapper">
+      {{- 'icon-error.svg' | inline_asset_content -}}
+    </span>
+    <span class="bundle-form__error-message"></span>
+  </div>
+</div>

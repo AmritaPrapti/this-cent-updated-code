@@ -1,0 +1,233 @@
+
+{% assign collection = collections['bundle-collection'] %}
+{% assign first_product = product %}
+
+{%- liquid
+  assign first_variant_100_id = nil
+  assign first_variant_50_id = nil
+  for variant in first_product.variants
+    if first_variant_100_id == nil and variant.title contains '100'
+      assign first_variant_100_id = variant.id
+    endif
+    if first_variant_50_id == nil and variant.title contains '50'
+      assign first_variant_50_id = variant.id
+    endif
+  endfor
+-%}
+
+<script>
+  let product = {{ product | json }};
+  console.log('Current product:', product);
+</script>
+
+<div class="bundle-buttons">
+  <button type="button" class="bundle-button bundle-button--one-item active">
+    {{ 'radio.svg' | inline_asset_content }}
+    One Item with Price
+  </button>
+  <button type="button" class="bundle-button bundle-button--more-items">
+    {{ 'radio.svg' | inline_asset_content }}
+    More Items
+  </button>
+</div>
+
+<div class="build-own-bundle">
+  <h2>Build your own bundle</h2>
+
+  {%- liquid
+    assign discount_2_raw = settings.bundle_2_product | default: 10
+    assign discount_3_raw = settings.bundle_3_product | default: 15
+
+    assign discount_2 = discount_2_raw | times: 100
+    assign discount_3 = discount_3_raw | times: 100
+
+    assign price_per_item_step2 = first_product.selected_or_first_available_variant.price | minus: discount_2
+    assign price_per_item_step3 = first_product.selected_or_first_available_variant.price | minus: discount_3
+
+    assign total_step2 = price_per_item_step2 | times: 2
+    assign total_step3 = price_per_item_step3 | times: 3
+  -%}
+
+  <div
+    class="bundle-stepper"
+    data-base-price="{{ first_product.selected_or_first_available_variant.price }}"
+    data-discount-2="{{ discount_2 }}"
+    data-discount-3="{{ discount_3 }}"
+  >
+    <div class="stepper-container">
+      <div class="stepper-step active" data-step="1">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">1 parfume</div>
+        <div class="step-price" data-price="{{ first_product.selected_or_first_available_variant.price }}">
+          {{ first_product.selected_or_first_available_variant.price | money }}
+        </div>
+      </div>
+
+      <div class="stepper-line">
+        <div class="stepper-line-progress"></div>
+      </div>
+
+      <div class="stepper-step" data-step="2">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">2 parfumer</div>
+        <div class="step-price" data-price="{{ total_step2 }}">
+          {{ total_step2 | money }}
+        </div>
+      </div>
+
+      <div class="stepper-line">
+        <div class="stepper-line-progress"></div>
+      </div>
+
+      <div class="stepper-step" data-step="3">
+        <div class="step-circle">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-label">3 parfumer</div>
+        <div class="step-price" data-price="{{ total_step3 }}">
+          {{ total_step3 | money }}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+   <div class="bundle-search">
+    <input
+      type="search"
+      class="bundle-search-input"
+      placeholder="Search products..."
+      aria-label="Search products"
+    />
+  </div>
+
+  <div class="bundle-wrapper">
+    {%- comment -%} Current product (from page) - START WITH QUANTITY SELECTOR VISIBLE {%- endcomment -%}
+    <div class="bundle-product" data-product-id="{{ first_product.id }}">
+      <div class="bundle-product-info">
+        <div class="bundle-product-image">
+          {% if first_product.featured_image %}
+            <img src="{{ first_product.featured_image | img_url: 'small' }}" alt="{{ first_product.title }}" />
+          {% endif %}
+        </div>
+        <div>
+          <h3>{{ first_product.title }}</h3>
+          <p>{{ first_product.metafield.custom.bundle_description }}</p>
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="button"
+          class="add-bundle hidden"
+          data-product-id="{{ first_product.id }}"
+          data-variant-id="{{ first_product.selected_or_first_available_variant.id }}"
+          data-variant-id-1="{{ first_variant_100_id | default: first_product.selected_or_first_available_variant.id }}"
+          data-variant-id-2="{{ first_variant_50_id | default: first_product.selected_or_first_available_variant.id }}"
+        >
+          Add +
+        </button>
+
+        <div
+          class="custom-quantity-selector"
+          data-product-id="{{ first_product.id }}"
+          data-variant-id="{{ first_product.selected_or_first_available_variant.id }}"
+          data-variant-id-1="{{ first_variant_100_id | default: first_product.selected_or_first_available_variant.id }}"
+          data-variant-id-2="{{ first_variant_50_id | default: first_product.selected_or_first_available_variant.id }}"
+        >
+          <button type="button">
+            <span class="svg-wrapper">
+              {{- 'icon-minus.svg' | inline_asset_content -}}
+            </span>
+          </button>
+          <div class="quantity-value">1</div>
+          <button type="button">
+            <span class="svg-wrapper">
+              {{- 'icon-plus.svg' | inline_asset_content -}}
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} Other products from bundle collection (max 250 per Shopify/Liquid) {%- endcomment -%}
+    {%- paginate collection.products by 250 -%}
+      {%- for card_product in collection.products -%}
+        {%- unless card_product.id == first_product.id -%}
+          {%- liquid
+            assign card_variant_100_id = nil
+            assign card_variant_50_id = nil
+            for variant in card_product.variants
+              if card_variant_100_id == nil and variant.title contains '100'
+                assign card_variant_100_id = variant.id
+              endif
+              if card_variant_50_id == nil and variant.title contains '50'
+                assign card_variant_50_id = variant.id
+              endif
+            endfor
+          -%}
+          <div class="bundle-product" data-product-id="{{ card_product.id }}">
+            <div class="bundle-product-info">
+              <div class="bundle-product-image">
+                {% if card_product.featured_image %}
+                  <img src="{{ card_product.featured_image | img_url: 'small' }}" alt="{{ card_product.title }}" />
+                {% endif %}
+              </div>
+              <div>
+                <h3>{{ card_product.title }}</h3>
+                <p>{{ card_product.metafield.custom.bundle_description }}</p>
+              </div>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                class="add-bundle"
+                data-product-id="{{ card_product.id }}"
+                data-variant-id="{{ card_product.selected_or_first_available_variant.id }}"
+                data-variant-id-1="{{ card_variant_100_id | default: card_product.selected_or_first_available_variant.id }}"
+                data-variant-id-2="{{ card_variant_50_id | default: card_product.selected_or_first_available_variant.id }}"
+              >
+                Add +
+              </button>
+
+              <div
+                class="custom-quantity-selector hidden"
+                data-product-id="{{ card_product.id }}"
+                data-variant-id="{{ card_product.selected_or_first_available_variant.id }}"
+                data-variant-id-1="{{ card_variant_100_id | default: card_product.selected_or_first_available_variant.id }}"
+                data-variant-id-2="{{ card_variant_50_id | default: card_product.selected_or_first_available_variant.id }}"
+              >
+                <button type="button">
+                  <span class="svg-wrapper">
+                    {{- 'icon-minus.svg' | inline_asset_content -}}
+                  </span>
+                </button>
+                <div class="quantity-value">1</div>
+                <button type="button">
+                  <span class="svg-wrapper">
+                    {{- 'icon-plus.svg' | inline_asset_content -}}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  </div>
+
+  {%- comment -%} Hidden container for bundle inputs - will be injected into GemPages form {%- endcomment -%}
+  <div id="bundle-inputs-container" style="display: none;"></div>
+
+  {%- comment -%} Error message {%- endcomment -%}
+  <div class="bundle-form__error-message-wrapper" role="alert" hidden>
+    <span class="svg-wrapper">
+      {{- 'icon-error.svg' | inline_asset_content -}}
+    </span>
+    <span class="bundle-form__error-message"></span>
+  </div>
+</div>
