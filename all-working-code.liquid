@@ -30,12 +30,18 @@
 
 <div class="bundle-buttons">
   <button type="button" class="bundle-button bundle-button--one-item active">
-    {{ 'radio.svg' | inline_asset_content }}
-    One item with Price
+    <div class="custom-radio"></div>
+    <div class="radio-content">
+      <h3>One item with Price</h3>
+      <p>Pay standard price for each item</p>
+    </div>
   </button>
   <button type="button" class="bundle-button bundle-button--more-items">
-    {{ 'radio.svg' | inline_asset_content }}
-    Buy more save more
+    <div class="custom-radio"></div>
+    <div class="radio-content">
+      <h3>Buy more, save more</h3>
+      <p>Unlock volume discounts</p>
+    </div>
   </button>
 </div>
 

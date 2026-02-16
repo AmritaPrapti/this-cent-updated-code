@@ -1,42 +1,112 @@
 .bundle-button {
-    width: 100%;
-    padding: 20px 15px !important;
-    background-color: white !important;
-    border: 1px solid #A6111B63;
-    border-radius: 5px;
-    font-size: 16px !important;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-bottom: 10px !important;
-    color: black;
-    display: flex;
-    align-items: center;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 20px 24px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-left: 6px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: white !important;
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
     font-weight: 400 !important;
+    text-align: left !important;
+    color: #2d3748 !important;
+}
 
+.bundle-button::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, rgba(166, 17, 27, 0.1) 0%, transparent 100%);
+    transition: width 0.3s ease;
+    z-index: 0;
 }
 
 .bundle-button:hover {
-    background-color: #f0f0f0;
+    border-left-color: #A6111B !important;
+    background-color: white !important;
+}
+
+.bundle-button:hover::before {
+    width: 100%;
 }
 
 .bundle-button.active {
-    background-color: #d4222926;
-  border-color: #a6111b;
+    border-color: #A6111B !important;
+    border-left-color: #A6111B !important;
+    border-left-width: 6px !important;
+    background: rgba(166, 17, 27, 0.05) !important;
+}
+
+.bundle-button.active::before {
+    width: 100%;
 }
 
 .custom-radio {
-    display: flex;
-    align-items: center;
-  width: 30px;
-    height: 30px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e0;
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    z-index: 1;
+    display: block !important;
 }
 
+.bundle-button.active .custom-radio {
+    border-color: #A6111B;
+}
+
+.bundle-button.active .custom-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 10px;
+    height: 10px;
+    background: #A6111B;
+    border-radius: 50%;
+    animation: radioScale 0.3s ease;
+}
+
+@keyframes radioScale {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.radio-content {
+    flex: 1;
+    z-index: 1;
+}
+
+.radio-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 2px 0;
+}
+
+.radio-content p {
+    font-size: 13px;
+    color: #718096;
+    margin: 0;
+}
+
+/* Remove old icon styles */
 .icon-radio {
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
+    display: none;
 }
-
 .icon-radio path {
     fill: #A6111B63;
 }
@@ -329,6 +399,9 @@
 
 .bundle-buttons {
     margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .bundle-product-badge {
@@ -445,5 +518,32 @@
     
     .step-price {
         font-size: 16px;
+    }
+
+       .bundle-buttons {
+        gap: 12px;
+    }
+    
+    .bundle-button {
+        padding: 16px 20px !important;
+        gap: 12px !important;
+    }
+    
+    .radio-content h3 {
+        font-size: 15px;
+    }
+    
+    .radio-content p {
+        font-size: 12px;
+    }
+    
+    .custom-radio {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .bundle-button.active .custom-radio::after {
+        width: 8px;
+        height: 8px;
     }
 }
