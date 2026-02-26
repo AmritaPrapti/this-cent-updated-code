@@ -100,12 +100,15 @@
   >
     <div class="stepper-container">
       <div class="stepper-step active" data-step="1">
+        <div class="step-label">1 Parfume</div>
         <div class="step-circle">
           <div class="step-dot"></div>
         </div>
-        <div class="step-label">1 parfume</div>
-        <div class="step-price" data-price="{{ product_price_100ml }}" data-variant2-price="{{ product_price_50ml }}">
-          {{ product_price_100ml | money }}
+        <div>
+          <div class="step-price" data-price="{{ product_price_100ml }}" data-variant2-price="{{ product_price_50ml }}">
+            {{ product_price_100ml | money }}
+          </div>
+          <div class="per-piece">pr. stk.</div>
         </div>
       </div>
 
@@ -114,15 +117,12 @@
       </div>
 
       <div class="stepper-step" data-step="2">
+        <div class="step-label">2 Parfumer</div>
         <div class="step-circle">
           <div class="step-dot"></div>
         </div>
-        <div class="step-label">2 parfumer</div>
-        <div class="step-price" data-price="{{ total_step2 }}" data-variant2-price="{{ total_step2_second_variant }}">
-          {{ total_step2 | money }}
-        </div>
-        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step2 | money }} <br> each</div>
-        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step2 | money }} <br> each</div>
+        <div class="each-price" data-variant-visible="100"> <span>{{ per_item_100ml_step2 | money }}</span> <br> pr. stk.</div>
+        <div class="each-price hidden" data-variant-visible="50" ><span>{{ per_item_50ml_step2 | money }}</span> <br> pr. stk.</div>
       </div>
 
       <div class="stepper-line">
@@ -130,15 +130,12 @@
       </div>
 
       <div class="stepper-step" data-step="3">
+        <div class="step-label">3 Parfumer</div>
         <div class="step-circle">
           <div class="step-dot"></div>
-        </div>
-        <div class="step-label">3 parfumer</div>
-        <div class="step-price" data-price="{{ total_step3 }}" data-variant2-price="{{ total_step3_second_variant }}">
-          {{ total_step3 | money }}
-        </div>
-        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step3 | money }} <br> each</div>
-        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step3 | money }} <br> each</div>
+        </div> 
+        <div class="each-price" data-variant-visible="100"> <span>{{ per_item_100ml_step3 | money }}</span> <br> pr. stk.</div>
+        <div class="each-price hidden" data-variant-visible="50" ><span>{{ per_item_50ml_step3 | money }}</span> <br> pr. stk.</div>
       </div>
 
       <div class="stepper-line">
@@ -146,15 +143,12 @@
       </div>
 
       <div class="stepper-step" data-step="4">
+        <div class="step-label">4+ Parfumer</div>
         <div class="step-circle">
           <div class="step-dot"></div>
-        </div>
-        <div class="step-label">4 parfumer</div>
-        <div class="step-price" data-price="{{ total_step4 }}" data-variant2-price="{{ total_step4_second_variant }}">
-          {{ total_step4 | money }}
-        </div>
-        <div class="each-price" data-variant-visible="100">{{ per_item_100ml_step4 | money }} <br> each</div>
-        <div class="each-price hidden" data-variant-visible="50" >{{ per_item_50ml_step4 | money }} <br> each</div>
+        </div>  
+        <div class="each-price" data-variant-visible="100"> <span>{{ per_item_100ml_step4 | money }}</span> <br> pr. stk.</div>
+        <div class="each-price hidden" data-variant-visible="50" ><span>{{ per_item_50ml_step4 | money }}</span> <br> pr. stk.</div>
       </div>
     </div>
   </div>  

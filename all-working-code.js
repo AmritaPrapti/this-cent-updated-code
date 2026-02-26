@@ -411,11 +411,12 @@
       const amount = Number(cents) / 100;
       if (!Number.isFinite(amount)) return "";
 
-     // If it's a round number, don't show decimals
-      if (amount % 1 === 0) {
-        return amount.toString();
-      }
-      return amount.toFixed(2);
+      // Format number with comma as decimal separator (Danish format)
+      const formatted = (amount % 1 === 0) 
+        ? amount.toString() 
+        : amount.toFixed(2).replace('.', ',');
+      
+      return formatted + ' kr';
     }
 
     function updateStepperPrices(is50ml) {
@@ -490,13 +491,7 @@
       
       console.log("[BUNDLE] Selected items:", bundleItems);
 
-      // Validate minimum
-      if (bundleItems.length > 0 && getTotalQuantity() < 2) {
-        showError("Please add at least 2 items to build a bundle.");
-        return false;
-      } else {
-        hideError();
-      }
+      
 
       // Inject new inputs for bundle items
       if (bundleItems.length > 0) {
@@ -825,12 +820,7 @@
           
           console.log("[BUNDLE] Form submitting in bundle mode. Items:", items, "Total qty:", totalQty);
           
-          if (totalQty < 2) {
-            e.preventDefault();
-            e.stopPropagation();
-            showError("Please add at least 2 items to build a bundle.");
-            return false;
-          }
+         
           
           // ✅ Validate all selected items are available
           let hasUnavailableItem = false;
@@ -999,6 +989,36 @@
         });
       }
     }
+
+    // ✅ Animated search placeholder
+    (function() {
+      const phrases = [
+        'Søg efter brand / mærke...',
+        'Søg "Sauvage"...',
+        'Søg "Libre"...',
+        'Søg "Vanilla 28"...'
+      ];
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function type() {
+        if (!searchInput) return;
+        const current = phrases[phraseIndex];
+        if (isDeleting) { charIndex--; } else { charIndex++; }
+        searchInput.placeholder = current.substring(0, charIndex);
+        let delay = isDeleting ? 40 : 80;
+        if (!isDeleting && charIndex === current.length) {
+          delay = 1800; isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          delay = 400;
+        }
+        setTimeout(type, delay);
+      }
+      setTimeout(type, 800);
+    })();
     
     console.log("[BUNDLE] ✅ Initialized successfully");
   });

@@ -25,13 +25,13 @@
     top: 0;
     bottom: 0;
     width: 0;
-    background: linear-gradient(90deg, rgba(166, 17, 27, 0.1) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(17, 122, 58, 0.1) 0%, transparent 100%);
     transition: width 0.3s ease;
     z-index: 0;
 }
 
 .bundle-button:hover {
-    border-left-color: #A6111B !important;
+    border-left-color: #117A3A !important;
     background-color: white !important;
 }
 
@@ -40,10 +40,10 @@
 }
 
 .bundle-button.active {
-    border-color: #A6111B !important;
-    border-left-color: #A6111B !important;
+    border-color: #117A3A !important;
+    border-left-color: #117A3A !important;
     border-left-width: 6px !important;
-    background: rgba(166, 17, 27, 0.05) !important;
+    background: rgba(17, 122, 58, 0.05) !important;
 }
 
 .bundle-button.active::before {
@@ -63,7 +63,7 @@
 }
 
 .bundle-button.active .custom-radio {
-    border-color: #A6111B;
+    border-color: #117A3A;
 }
 
 .bundle-button.active .custom-radio::after {
@@ -74,7 +74,7 @@
     transform: translate(-50%, -50%) scale(1);
     width: 10px;
     height: 10px;
-    background: #A6111B;
+    background: #117A3A;
     border-radius: 50%;
     animation: radioScale 0.3s ease;
 }
@@ -108,24 +108,24 @@
     display: none;
 }
 .icon-radio path {
-    fill: #A6111B63;
+    fill: #117A3A63;
 }
 
 .bundle-button.active .icon-radio path {
-    fill: #A6111B;
+    fill: #117A3A;
 }
 
 /* Stepper Progress Bar */
 .bundle-stepper {
     margin: 20px 0;
     padding: 20px;
-    background: #f8e8ea;
+    background: #e8f5ee;
     border-radius: 10px;
 }
 
 .stepper-container {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     position: relative;
 }
@@ -140,21 +140,24 @@
 }
 
 .step-circle {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: white;
-    border: 2px solid #d0d0d0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background: white !important;
+    border: 2px solid #c8c8c8 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
     transition: all 0.3s ease;
+    margin-bottom: 8px !important;
 }
 
 .step-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: transparent;
     transition: all 0.3s ease;
@@ -162,37 +165,45 @@
 }
 
 .stepper-step.active .step-circle {
-    border-color: #A6111B;
+    border-color: #117A3A !important;
 }
 
 .stepper-step.active .step-dot {
-    background: #A6111B;
+    background: #117A3A !important;
 }
 
 .step-label {
-    font-size: 14px;
-    font-weight: 400;
+    font-size: 13px;
+    font-weight: 700;
+    color: #444;
     white-space: nowrap;
+    text-align: center;
+    margin-bottom: 6px;
 }
 
 .step-price {
-    font-size: 18px;
+    font-size: 15px;
     white-space: nowrap;
-    font-weight: 600;
+    font-weight: 700;
+    text-align: center;
+    color:#1a1a1a;
+    line-height: 1.2;
 }
 
 .stepper-line {
     flex: 1;
     height: 2px;
-    background: #d0d0d0;
+    background: #b8ddc8;
+    margin-left: -8px;
+    margin-right: -8px;
+    z-index: 1;
     position: relative;
-    margin: 0 -10px;
-    margin-bottom: 60px;
+    margin-bottom: 18px;
 }
 
 .stepper-line-progress {
     height: 100%;
-    background: #A6111B;
+    background: #117A3A;
     width: 0%;
     transition: width 0.3s ease;
     display: block !important;
@@ -219,7 +230,7 @@
 }
 
 .bundle-wrapper::-webkit-scrollbar-thumb {
-    background: #A6111B;
+    background: #117A3A;
     border-radius: 100px;
 }
 
@@ -245,7 +256,7 @@
     width: 20px;
     height: 20px;
     border: none;
-    background-color: #A6111B !important;
+    background-color: #117A3A !important;
     cursor: pointer;
     font-size: 16px;
     color: white;
@@ -273,7 +284,7 @@
 .add-bundle {
     padding: 6px 15px !important;
     text-align: center;
-    background-color: #A6111B !important;
+    background-color: #117A3A !important;
     color: white !important;
     line-height: 1.3 !important;
     border: none !important;
@@ -322,11 +333,11 @@
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    color: #c33;
+    color: #117A3A;
 }
 
 .bundle-form__error-message {
-    color: #c33;
+    color: #117A3A;
     font-size: 14px;
     margin: 0;
 }
@@ -377,10 +388,11 @@
   border-color: #999;
 }
 
-.each-price {
+.each-price, .per-piece {
     font-size: 11px;
     text-align: center;
     font-weight: 400;
+    color: #666;
 }
 
 .build-own-bundle {
@@ -456,13 +468,13 @@
 
 .bundle-scroll-hint{
     padding: 12px 15px;
-    background-color: #fee;
-    border: 1px solid #fcc;
+    background: linear-gradient(to bottom, transparent, rgba(220, 255, 230, 0.6));
+    border: none;
     border-radius: 5px;
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #c33;
+    color: #117A3A;
     font-size: 14px;
     text-align: center;
     display: flex;
@@ -477,7 +489,7 @@
 .bundle-product .sold-out-button {
     padding: 6px 15px !important;
     text-align: center;
-    background-color: #A6111B !important;
+    background-color: #117A3A !important;
     color: white !important;
     line-height: 1.3 !important;
     border: none !important;
@@ -502,9 +514,23 @@
     filter: none; /* Remove grayscale */
 }
 
+.each-price span {
+    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.2;
+    margin-top: 8px;
+}
+
+
 @media screen and (max-width: 600px) {
-    .each-price {
+    .each-price, .per-piece {
         font-size: 10px;
+    }
+
+    .each-price span {
+        font-size: 16px;
     }
     
     .bundle-button {
@@ -545,5 +571,18 @@
     .bundle-button.active .custom-radio::after {
         width: 8px;
         height: 8px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .each-price span {
+        font-size: 12px;
+    }
+    
+     .step-price {
+        font-size: 12px;
+    }
+    .step-label {
+        font-size: 11px;
     }
 }
