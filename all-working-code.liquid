@@ -20,9 +20,14 @@
   endfor
 -%}
 
+<script type="application/json" id="bundle-product-json">
+  {{ product | json }}
+</script>
 <script>
-  let product = {{ product | json }};
-  console.log('Current product:', product);
+  const productJsonEl = document.getElementById('bundle-product-json');
+  const product = productJsonEl ? JSON.parse(productJsonEl.textContent) : null;
+  window.product = product;
+  console.log('Current product:', window.product);
   // Expose Shopify money format to JavaScript
   window.shopMoneyFormat = {{ shop.money_format | json }};
   console.log('Shop money format:', window.shopMoneyFormat);

@@ -78,70 +78,48 @@
     function updateProductAvailabilityDisplay() {
       const label = getSelectedVariantLabel();
       const is50ml = label.includes('50');
-      
-     
-      
+    
       document.querySelectorAll('.bundle-product').forEach((productEl) => {
         const variant100Available = productEl.getAttribute('data-variant-100-available') === 'true';
         const variant50Available = productEl.getAttribute('data-variant-50-available') === 'true';
-        
-        const productTitle = productEl.querySelector('.product-title')?.textContent?.trim() || 'Unknown';
-       
-        
+    
         const isAvailable = is50ml ? variant50Available : variant100Available;
-        
-     
-        
+    
         const addButton = productEl.querySelector('.add-bundle');
         const quantitySelector = productEl.querySelector('.custom-quantity-selector');
-        
-        // Check if this product is currently selected (quantity > 0)
-        const currentQty = parseInt(quantitySelector?.querySelector('.quantity-value')?.textContent || '0', 10);
-        const isSelected = currentQty > 0;
-        
+        const soldOutBtn = productEl.querySelector('.sold-out-button');
+    
         if (!isAvailable) {
-          // Product is unavailable in current variant
-       
-          
+          // Hide both buttons, show sold out
           if (quantitySelector) quantitySelector.classList.add('hidden');
           if (addButton) addButton.classList.add('hidden');
-          
-          // Create or update sold out button
-          let soldOutBtn = productEl.querySelector('.sold-out-button');
+    
           if (!soldOutBtn) {
-            soldOutBtn = document.createElement('button');
-            soldOutBtn.type = 'button';
-            soldOutBtn.className = 'sold-out-button';
-            soldOutBtn.textContent = 'Sold Out';
-            soldOutBtn.disabled = true;
-            
-            // Find the container div (parent of add-bundle or quantity-selector)
+            const newSoldOutBtn = document.createElement('button');
+            newSoldOutBtn.type = 'button';
+            newSoldOutBtn.className = 'sold-out-button';
+            newSoldOutBtn.textContent = 'Sold Out';
+            newSoldOutBtn.disabled = true;
+    
             const buttonContainer = addButton?.parentElement || quantitySelector?.parentElement;
-            if (buttonContainer) {
-              buttonContainer.appendChild(soldOutBtn);
-            }
+            if (buttonContainer) buttonContainer.appendChild(newSoldOutBtn);
+          } else {
+            soldOutBtn.classList.remove('hidden');
           }
-          soldOutBtn.classList.remove('hidden');
-          
+    
         } else {
-          // Product is available
-        
-          
-          // Remove sold out button if it exists
-          const soldOutBtn = productEl.querySelector('.sold-out-button');
+          // ✅ Only remove sold out button - DON'T touch add/quantity visibility
           if (soldOutBtn) soldOutBtn.classList.add('hidden');
-          
-          // if (isSelected) {
-          //   if (addButton) addButton.classList.add('hidden');
-          //   if (quantitySelector) quantitySelector.classList.remove('hidden');
-          // } else {
-          //   if (addButton) addButton.classList.remove('hidden');
-          //   if (quantitySelector) quantitySelector.classList.add('hidden');
-          // }
+    
+          // ✅ Only restore add button if BOTH add and quantity are hidden
+          // (means it was hidden by sold-out state, not by user selection)
+          const addHidden = addButton?.classList.contains('hidden');
+          const qtyHidden = quantitySelector?.classList.contains('hidden');
+    
+          if (addHidden && qtyHidden) {
+            if (addButton) addButton.classList.remove('hidden');
+          }
         }
-        
-        // Remove the out-of-stock class since we're not using it anymore
-        productEl.classList.remove('out-of-stock');
       });
     }
 
